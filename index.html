@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's Your Sabotage Style? — Premier Health & Lifestyle</title>
+<style>
+  :root {
+    --brand: #3a7c6e;
+    --brand-dark: #2a5c52;
+    --brand-light: #e8f3f0;
+    --cream: #f5ede6;
+    --border: #d9cfc8;
+    --text: #1e2a28;
+    --muted: #6b7b77;
+    --card: #fff;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* Header */
+  header { background: var(--brand); color: white; padding: 14px 28px; display: flex; align-items: center; gap: 14px; }
+  header img { width: 44px; height: 44px; object-fit: contain; background: white; border-radius: 50%; padding: 3px; flex-shrink: 0; }
+  header h1 { font-size: 1.1rem; font-weight: 700; }
+  header p { font-size: .78rem; opacity: .8; }
+
+  /* Shell */
+  .shell { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+  .quiz-box { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); width: 100%; max-width: 620px; box-shadow: 0 4px 24px rgba(42,92,82,.1); overflow: hidden; }
+
+  /* Intro */
+  #intro { padding: 44px 40px; text-align: center; }
+  #intro .icon { font-size: 3rem; margin-bottom: 16px; }
+  #intro h2 { font-size: 1.6rem; font-weight: 800; color: var(--brand-dark); line-height: 1.2; margin-bottom: 12px; }
+  #intro p { font-size: .95rem; color: var(--muted); line-height: 1.6; max-width: 440px; margin: 0 auto 28px; }
+  .types-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+  .type-chip { background: var(--brand-light); color: var(--brand-dark); padding: 6px 14px; border-radius: 20px; font-size: .8rem; font-weight: 700; }
+  .btn-start { background: var(--brand); color: white; border: none; padding: 14px 36px; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background .15s, transform .08s; }
+  .btn-start:hover { background: var(--brand-dark); }
+  .btn-start:active { transform: scale(.97); }
+
+  /* Progress */
+  .progress-bar-wrap { background: var(--cream); height: 6px; }
+  .progress-bar { background: var(--brand); height: 6px; transition: width .4s ease; }
+  .progress-label { padding: 14px 28px 0; font-size: .78rem; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; }
+
+  /* Question */
+  #question-panel { padding: 28px 36px 36px; }
+  #q-text { font-size: 1.15rem; font-weight: 700; line-height: 1.45; margin-bottom: 24px; color: var(--text); }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    background: var(--cream);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: .92rem;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, transform .08s;
+    text-align: left;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .option:hover { border-color: var(--brand); background: var(--brand-light); }
+  .option:active { transform: scale(.99); }
+  .option.selected { border-color: var(--brand); background: var(--brand-light); font-weight: 600; }
+
+  /* Result */
+  #result { display: none; }
+  .result-hero { padding: 40px 36px 28px; text-align: center; }
+  .result-hero .result-icon { font-size: 3.5rem; margin-bottom: 10px; }
+  .result-hero .result-type { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--brand); margin-bottom: 8px; }
+  .result-hero h2 { font-size: 1.5rem; font-weight: 800; color: var(--brand-dark); line-height: 1.2; margin-bottom: 10px; }
+  .result-hero .tagline { font-size: .95rem; color: var(--muted); line-height: 1.55; font-style: italic; max-width: 440px; margin: 0 auto; }
+  .result-divider { height: 1px; background: var(--border); margin: 0 28px; }
+  .result-body { padding: 24px 36px; }
+  .result-body h3 { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--brand); margin-bottom: 8px; }
+  .result-body p { font-size: .92rem; color: var(--text); line-height: 1.6; margin-bottom: 20px; }
+  .tips { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .tips li { background: var(--brand-light); border-left: 3px solid var(--brand); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: .88rem; line-height: 1.45; }
+  .result-actions { display: flex; gap: 10px; flex-wrap: wrap; padding: 0 36px 32px; }
+  .btn-primary { background: var(--brand); color: white; border: none; padding: 11px 22px; border-radius: 9px; font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .15s; font-family: inherit; }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-secondary { background: var(--card); color: var(--brand-dark); border: 2px solid var(--brand); padding: 11px 22px; border-radius: 9px; font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .15s; font-family: inherit; }
+  .btn-secondary:hover { background: var(--brand-light); }
+  .btn-ghost { background: none; color: var(--muted); border: 1px solid var(--border); padding: 11px 22px; border-radius: 9px; font-size: .9rem; cursor: pointer; font-family: inherit; }
+  .btn-ghost:hover { background: var(--cream); }
+
+  /* Score bar */
+  .score-breakdown { margin: 0 36px 24px; }
+  .score-breakdown h3 { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--brand); margin-bottom: 12px; }
+  .score-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: .82rem; }
+  .score-row .score-label { width: 140px; flex-shrink: 0; color: var(--text); font-weight: 600; }
+  .score-track { flex: 1; background: var(--cream); border-radius: 4px; height: 8px; overflow: hidden; }
+  .score-fill { height: 100%; background: var(--brand); border-radius: 4px; transition: width .6s ease; }
+  .score-row.top .score-label { color: var(--brand-dark); }
+  .score-row.top .score-fill { background: var(--brand-dark); }
+
+  /* Animations */
+  .fade-in { animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Print */
+  @media print {
+    header { display: none; }
+    body { background: white; }
+    .shell { padding: 0; }
+    .quiz-box { box-shadow: none; border: none; max-width: 100%; }
+    #intro, #question-panel, .result-actions { display: none !important; }
+    #result { display: block !important; }
+    .result-hero, .result-body, .score-breakdown { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo.png" alt="Premier Health & Lifestyle">
+  <div>
+    <h1>What's Your Sabotage Style?</h1>
+    <p>Premier Health &amp; Lifestyle &nbsp;•&nbsp; A 10-question quiz</p>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="quiz-box">
+
+    <!-- Intro -->
+    <div id="intro">
+      <div class="icon">🧠</div>
+      <h2>What's actually getting in your way?</h2>
+      <p>You're not bad at this. You have a pattern — and once you can see it, you can break it. Answer 10 honest questions to find your #1 self-sabotage style.</p>
+      <div class="types-row">
+        <span class="type-chip">🎯 The Perfectionist</span>
+        <span class="type-chip">🌀 The Stress Spiral</span>
+        <span class="type-chip">🤝 The People Pleaser</span>
+        <span class="type-chip">🔬 The Overthinker</span>
+      </div>
+      <button class="btn-start" onclick="startQuiz()">Take the Quiz →</button>
+    </div>
+
+    <!-- Question panel -->
+    <div id="question-panel" style="display:none;">
+      <div class="progress-bar-wrap"><div class="progress-bar" id="prog-bar"></div></div>
+      <div class="progress-label">
+        <span id="prog-label">Question 1 of 10</span>
+        <span id="prog-pct">0%</span>
+      </div>
+      <div id="q-wrap"></div>
+    </div>
+
+    <!-- Result -->
+    <div id="result"></div>
+
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "When you miss a workout, what usually happens next?",
+    options: [
+      { text: "I feel like the whole week is ruined and end up skipping the rest too.", type: 'P' },
+      { text: "I tell myself I'll make it up once things calm down — but they rarely do.", type: 'SS' },
+      { text: "I had to help someone and just couldn't make it fit.", type: 'PP' },
+      { text: "I decide I need to research a better schedule before I try again.", type: 'OT' },
+    ]
+  },
+  {
+    q: "Your biggest reason for not sticking to healthy eating is...",
+    options: [
+      { text: "I eat perfectly or not at all. There's no in-between for me.", type: 'P' },
+      { text: "Life gets chaotic and food becomes my go-to coping tool.", type: 'SS' },
+      { text: "I cook for everyone else and it's hard to eat differently than them.", type: 'PP' },
+      { text: "I can't decide if I should do macros, intuitive eating, keto... so I do nothing.", type: 'OT' },
+    ]
+  },
+  {
+    q: "It's 9pm and you haven't prepped tomorrow's meals. You...",
+    options: [
+      { text: "Decide the week is already blown and restart Monday.", type: 'P' },
+      { text: "Stress-snack because I'm too overwhelmed to do anything productive.", type: 'SS' },
+      { text: "Make something for everyone else but forget to take care of myself.", type: 'PP' },
+      { text: "Spend an hour researching the best meal prep method instead of just doing it.", type: 'OT' },
+    ]
+  },
+  {
+    q: "Your inner voice sounds most like...",
+    options: [
+      { text: "\"Why even try if you can't do it right?\"", type: 'P' },
+      { text: "\"You'll do better once things slow down.\"", type: 'SS' },
+      { text: "\"You can take care of yourself after everyone else is okay.\"", type: 'PP' },
+      { text: "\"You just need to find the right plan first.\"", type: 'OT' },
+    ]
+  },
+  {
+    q: "You've had a rough day. Your evening looks like...",
+    options: [
+      { text: "I either stick to my exact routine or abandon it completely. Nothing in between.", type: 'P' },
+      { text: "Comfort food, couch, no workout. I'll reset tomorrow.", type: 'SS' },
+      { text: "I spend the evening taking care of everyone else's needs.", type: 'PP' },
+      { text: "I read three more articles about the best evening routine but don't actually do one.", type: 'OT' },
+    ]
+  },
+  {
+    q: "Which phrase sounds most like something you've actually said?",
+    options: [
+      { text: "\"I already blew it today, might as well start fresh Monday.\"", type: 'P' },
+      { text: "\"I just need things to calm down a little first.\"", type: 'SS' },
+      { text: "\"I feel selfish spending time on myself when others need me.\"", type: 'PP' },
+      { text: "\"I'm still figuring out the best approach for my lifestyle.\"", type: 'OT' },
+    ]
+  },
+  {
+    q: "Your relationship with \"starting over\" looks like...",
+    options: [
+      { text: "I restart every Monday. Every Monday feels like the real beginning.", type: 'P' },
+      { text: "I restart after every stressful period — but stress never really ends.", type: 'SS' },
+      { text: "I restart when I have more time for myself — which never seems to come.", type: 'PP' },
+      { text: "I restart when I find the perfect plan — still looking.", type: 'OT' },
+    ]
+  },
+  {
+    q: "When someone offers you dessert at a social event, you...",
+    options: [
+      { text: "Either decline completely or have some and consider myself \"off track\" for the day.", type: 'P' },
+      { text: "Always say yes when I'm stressed or socially uncomfortable.", type: 'SS' },
+      { text: "Take some so I don't make it awkward or hurt anyone's feelings.", type: 'PP' },
+      { text: "Spend the whole time calculating and second-guessing instead of just deciding.", type: 'OT' },
+    ]
+  },
+  {
+    q: "When it comes to asking for help with your health goals, you...",
+    options: [
+      { text: "Want a perfect, detailed plan I can execute without any deviation.", type: 'P' },
+      { text: "Keep saying I'll reach out \"when things settle down.\"", type: 'SS' },
+      { text: "Feel guilty taking up anyone's time or resources for myself.", type: 'PP' },
+      { text: "Have researched every approach but haven't hired an actual coach yet.", type: 'OT' },
+    ]
+  },
+  {
+    q: "If your health journey were a movie, the title would be...",
+    options: [
+      { text: "\"Perfect Start, But...\"", type: 'P' },
+      { text: "\"I'll Start When...\"", type: 'SS' },
+      { text: "\"Everyone Else First\"", type: 'PP' },
+      { text: "\"Just One More Article\"", type: 'OT' },
+    ]
+  },
+];
+
+const RESULTS = {
+  P: {
+    icon: '🎯',
+    type: 'The Perfectionist',
+    headline: "You're not bad at this — you're too good at quitting when perfect isn't possible.",
+    tagline: "Your standards are high. The problem isn't discipline — it's that you've made 'all or nothing' your only two options.",
+    description: "You hold yourself to an impossibly high standard, and when reality falls short of that bar, you pull the plug entirely. One missed workout becomes a missed week. One off-meal becomes an off-month. You don't lack willpower — you lack permission to be imperfect and keep going anyway. Consistency doesn't require perfection. It just requires showing up.",
+    tips: [
+      "Adopt the \"never miss twice\" rule. One slip isn't a failure — it's just one slip.",
+      "Track your \"good enough\" days, not just your perfect ones. They count more.",
+      "Practice the minimum viable habit: 10 minutes, a short walk, half a meal prep. Done beats perfect every time."
+    ]
+  },
+  SS: {
+    icon: '🌀',
+    type: 'The Stress Spiral',
+    headline: "Life will always be busy. Your health can't keep waiting for the calm.",
+    tagline: "You do great when things are smooth. The problem is, things are rarely smooth for long.",
+    description: "Stress is your trigger. When life piles up — work, family, everything at once — healthy habits are the first to go and food becomes comfort. You're not weak. You're under-resourced for hard seasons. You haven't built a version of your health that can survive real life yet. And that's exactly what we build.",
+    tips: [
+      "Create a 'hard day' emergency plan: 3 non-negotiable micro-habits that survive even your worst weeks.",
+      "Identify your stress triggers before they hit — and decide in advance what you'll do instead of reaching for food.",
+      "Build habits that scale down, not off. A 10-minute walk still counts. Half the meals still counts."
+    ]
+  },
+  PP: {
+    icon: '🤝',
+    type: 'The People Pleaser',
+    headline: "You'd do anything for the people you love — except this one thing for yourself.",
+    tagline: "You are deeply generous. You are also last on your own list.",
+    description: "You cancel your workout when someone needs you. You skip your meal plan when the family wants takeout. You feel guilty spending money, time, or energy on yourself. Somewhere along the way, you learned that putting yourself first is selfish. It isn't. Taking care of yourself is how you stay capable of taking care of everyone else.",
+    tips: [
+      "Reframe self-care as self-preservation for the people you love. You can't pour from an empty cup.",
+      "Block your health habits in your calendar like appointments — because they are. Non-negotiable ones.",
+      "Practice one small act of self-priority every single day. Not a big gesture — just proof that you count too."
+    ]
+  },
+  OT: {
+    icon: '🔬',
+    type: 'The Overthinker',
+    headline: "You have all the knowledge. It's action that's been missing.",
+    tagline: "You've read the books, followed the accounts, and could probably coach someone else at this point.",
+    description: "But when it comes to yourself, the research never ends and the starting line never arrives. You're using information-gathering as a safe substitute for the scary act of actually beginning. Here's the thing: clarity doesn't come from more research. It comes from action. The best plan is the one you actually do.",
+    tips: [
+      "Pick one approach — any reasonable one — and commit to it for 30 days without researching alternatives.",
+      "Set a 'decision deadline': by [date], I will start with what I know. No more waiting for perfect information.",
+      "Notice when 'research' is actually avoidance. Ask yourself: what am I afraid will happen if I just start?"
+    ]
+  }
+};
+
+let scores = { P: 0, SS: 0, PP: 0, OT: 0 };
+let current = 0;
+let answered = false;
+
+function startQuiz() {
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('question-panel').style.display = 'block';
+  scores = { P: 0, SS: 0, PP: 0, OT: 0 };
+  current = 0;
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+  const q = QUESTIONS[current];
+  const pct = Math.round((current / QUESTIONS.length) * 100);
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = `Question ${current + 1} of ${QUESTIONS.length}`;
+  document.getElementById('prog-pct').textContent = pct + '%';
+
+  // Shuffle options each time
+  const opts = [...q.options].sort(() => Math.random() - .5);
+
+  document.getElementById('q-wrap').innerHTML = `
+    <div class="fade-in">
+      <div id="q-text">${q.q}</div>
+      <div class="options">
+        ${opts.map((o, i) => `
+          <button class="option" onclick="select(this, '${o.type}')">${o.text}</button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function select(btn, type) {
+  if (answered) return;
+  answered = true;
+  document.querySelectorAll('.option').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  scores[type]++;
+  setTimeout(() => {
+    current++;
+    if (current < QUESTIONS.length) {
+      showQuestion();
+    } else {
+      showResult();
+    }
+  }, 380);
+}
+
+function showResult() {
+  document.getElementById('prog-bar').style.width = '100%';
+  document.getElementById('prog-label').textContent = 'Complete!';
+  document.getElementById('prog-pct').textContent = '100%';
+
+  // Find top type
+  const top = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+  const r = RESULTS[top];
+  const total = QUESTIONS.length;
+
+  const typeLabels = { P: '🎯 The Perfectionist', SS: '🌀 The Stress Spiral', PP: '🤝 The People Pleaser', OT: '🔬 The Overthinker' };
+
+  const scoreRows = Object.entries(scores)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k, v]) => `
+      <div class="score-row ${k === top ? 'top' : ''}">
+        <span class="score-label">${typeLabels[k]}</span>
+        <div class="score-track"><div class="score-fill" style="width:${Math.round(v/total*100)}%"></div></div>
+        <span style="font-size:.78rem;color:var(--muted);width:28px;text-align:right;">${v}/${total}</span>
+      </div>`).join('');
+
+  document.getElementById('question-panel').style.display = 'none';
+  const resultEl = document.getElementById('result');
+  resultEl.style.display = 'block';
+  resultEl.innerHTML = `
+    <div class="fade-in">
+      <div class="result-hero">
+        <div class="result-icon">${r.icon}</div>
+        <div class="result-type">Your Sabotage Style</div>
+        <h2>${r.type}</h2>
+        <p class="tagline">${r.tagline}</p>
+      </div>
+      <div class="result-divider"></div>
+      <div class="result-body">
+        <h3>What's really going on</h3>
+        <p>${r.description}</p>
+        <h3>3 things that will actually help</h3>
+        <ul class="tips">
+          ${r.tips.map(t => `<li>${t}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="score-breakdown">
+        <h3>Your full breakdown</h3>
+        ${scoreRows}
+      </div>
+      <div class="result-actions">
+        <button class="btn-primary" onclick="copyResult()">Copy My Result</button>
+        <button class="btn-secondary" onclick="window.print()">Save as PDF</button>
+        <button class="btn-ghost" onclick="retake()">Retake</button>
+      </div>
+    </div>
+  `;
+}
+
+function copyResult() {
+  const top = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+  const r = RESULTS[top];
+  const typeLabels = { P: 'The Perfectionist', SS: 'The Stress Spiral', PP: 'The People Pleaser', OT: 'The Overthinker' };
+  const text = [
+    `MY SABOTAGE STYLE — Premier Health & Lifestyle`,
+    ``,
+    `${r.icon} ${r.type}`,
+    ``,
+    `"${r.tagline}"`,
+    ``,
+    `─────────────────────────────`,
+    ``,
+    r.description,
+    ``,
+    `3 THINGS THAT WILL ACTUALLY HELP:`,
+    ...r.tips.map((t, i) => `${i+1}. ${t}`),
+    ``,
+    `─────────────────────────────`,
+    `Quiz by Premier Health & Lifestyle`,
+  ].join('\n');
+  navigator.clipboard.writeText(text)
+    .then(() => alert('Result copied! Paste it into a message or doc.'))
+    .catch(() => alert('Copy failed — try a different browser.'));
+}
+
+function retake() {
+  scores = { P: 0, SS: 0, PP: 0, OT: 0 };
+  current = 0;
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('result').innerHTML = '';
+  document.getElementById('question-panel').style.display = 'block';
+  showQuestion();
+}
+</script>
+</body>
+</html>
